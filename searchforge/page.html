@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SearchForge</title>
+<style>
+  :root { --ink: #191919; --soft: #5c5c5c; --line: #dcdcdc; --mark: #1d63b8; --page: #fafafa; --card: #fff; color-scheme: light dark; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #ececec; --soft: #a8a8a8; --line: #3a3a3a; --mark: #7db4f5; --page: #161616; --card: #1f1f1f; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+  main { max-width: 820px; margin: 0 auto; padding: 40px 20px 80px; }
+  h1 { margin: 0; font-size: 26px; }
+  p { margin: 4px 0; color: var(--soft); }
+  form { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 12px; }
+  input, select, button { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: inherit; }
+  input { flex: 1 1 300px; min-width: 0; }
+  button { background: var(--mark); border-color: var(--mark); color: var(--page); cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+  ol { list-style: none; margin: 20px 0 0; padding: 0; }
+  li { padding: 16px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+  h2 { margin: 0; font-size: 17px; }
+  li p { font-size: 14px; }
+  .how { color: var(--ink); font-variant-numeric: tabular-nums; }
+</style>
+<main>
+  <h1>SearchForge</h1>
+  <p id="state" role="status">Loading…</p>
+  <form>
+    <input name="query" aria-label="Question or claim" placeholder="Ask a question or state a claim" maxlength="2000" required>
+    <select name="mode" aria-label="Search method">
+      <option value="hybrid">Keywords + meaning</option>
+      <option value="keyword">Keywords only</option>
+      <option value="vector">Meaning only</option>
+    </select>
+    <button>Search</button>
+  </form>
+  <p id="time" role="status"></p>
+  <ol></ol>
+</main>
+<script>
+  const $ = s => document.querySelector(s)
+  const add = (parent, tag, text, cls = "") => Object.assign(parent.appendChild(document.createElement(tag)), { textContent: text, className: cls })
+
+  fetch("/stats").then(r => r.json()).then(s => {
+    $("#state").textContent = `${s.documents.toLocaleString("en")} documents, ${s.terms.toLocaleString("en")} different words`
+  })
+
+  $("form").onsubmit = async event => {
+    event.preventDefault()
+    const { query, mode } = Object.fromEntries(new FormData(event.target))
+    $("#time").textContent = "Searching…"
+    const start = performance.now()
+    const r = await fetch("/search", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ query, mode, k: 8 }) }).catch(() => null)
+    if (!r?.ok) { $("#time").textContent = "The search failed. Is the server still running?"; return }
+    const { results } = await r.json()
+    $("ol").replaceChildren()
+    $("#time").textContent = `${results.length} results in ${Math.round(performance.now() - start)} ms`
+    for (const hit of results) {
+      const li = add($("ol"), "li", "")
+      const title = hit.meta.title || ""
+      add(li, "h2", title || hit.id)
+      const body = title && hit.text.startsWith(title) ? hit.text.slice(title.length + 2) : hit.text
+      add(li, "p", body.length > 260 ? body.slice(0, 260) + "…" : body)
+      const place = n => n ? `place ${n}` : "not found"
+      const read = hit.rerank_score === null ? "" : `, reader model gives ${hit.rerank_score.toFixed(2)}`
+      add(li, "p", `Keywords: ${place(hit.keyword_rank)}, meaning: ${place(hit.vector_rank)}${read}`, "how")
+    }
+  }
+</script>
+</html>
