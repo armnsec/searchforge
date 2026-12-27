@@ -141,20 +141,24 @@
  },
  "engine": {
   "documents": 5183,
-  "insert_per_second_without_embedding": 238,
+  "insert_per_second_without_embedding": 402,
   "keyword": {
-   "ms_median": 0.7498000013583805,
-   "ms_p95": 1.3649699987581703
+   "ms_median": 0.41575000068405643,
+   "ms_p95": 0.6514449971291469
   },
   "vector": {
-   "ms_median": 17.28575000015553,
-   "ms_p95": 38.32626999937929
+   "ms_median": 12.45224999729544,
+   "ms_p95": 17.088049998710638
   },
   "hybrid": {
-   "ms_median": 16.03985000110697,
-   "ms_p95": 24.551954998969453
+   "ms_median": 14.658800002507633,
+   "ms_p95": 25.52627000368376
   },
-  "restart_from_log_seconds": 17.8,
-  "restart_from_checkpoint_seconds": 1.08
+  "hybrid + reranker": {
+   "ms_median": 825.3784500011534,
+   "ms_p95": 938.2664650023798
+  },
+  "restart_from_log_seconds": 10.28,
+  "restart_from_checkpoint_seconds": 0.85
  }
 }
