@@ -67,7 +67,7 @@ What the numbers say, with 95 % intervals from a paired bootstrap over the claim
   correcting it after seeing the test claims would be cheating.
 - **The reranker is not proven** on this data: +0.011 (-0.017 to 0.039).
 
-**Is the answer key right?** Nobody compared every claim with all 5,183 abstracts, so a good paper may simply have no label. For 75 test claims, two AI agents (Claude) judged whether the paper
+**Is the answer key right?** Nobody compared every claim with all 5,183 abstracts, so a good paper may simply have no label. For 75 test claims, two AI agents judged whether the paper
 that keywords + base vectors put first really is evidence for or against the claim. They worked apart and did not see the labels:
 
 | Paper in first place | Both say yes | Both say at least partly | Both say no |
