@@ -18,6 +18,7 @@ class Query(BaseModel):
     k: int = Field(10, ge=1, le=100)
     where: dict[str, Any] | None = None
     mode: Literal["hybrid", "keyword", "vector"] = "hybrid"
+    rerank: bool = False  # 56 times slower and not proven to help, see README
 
 
 def create_app(engine):
@@ -43,7 +44,7 @@ def create_app(engine):
     @app.post("/search")
     def search(q: Query):
         try:
-            return {"results": engine.search(q.query, q.k, q.where, q.mode)}
+            return {"results": engine.search(q.query, q.k, q.where, q.mode, rerank_top=30 if q.rerank else 0)}
         except ValueError as e:
             raise HTTPException(422, str(e))
 

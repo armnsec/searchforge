@@ -116,9 +116,11 @@ class SearchEngine:
             return self.graph.exact(q, k, allowed)
         return self.graph.search(q, k, ef=max(2 * k, 64), allowed=allowed)
 
-    def search(self, query, k=10, where=None, mode="hybrid", depth=100, rerank_top=50):
+    def search(self, query, k=10, where=None, mode="hybrid", depth=100, rerank_top=30):
+        """rerank_top: how many hits the slow model reads, 0 leaves it out."""
         if mode not in ("hybrid", "keyword", "vector"):
             raise ValueError("mode must be hybrid, keyword or vector")
+        reread = self.rerank and rerank_top > 0
         q = self.embed([query])[0] if mode != "keyword" else None
         with self.lock:
             if not self.slot_of:
@@ -131,9 +133,9 @@ class SearchEngine:
             nearest = [s for _, s in self._nearest(q, depth, allowed)] if mode != "keyword" else []
             w = self.lexical_weight
             order = weighted_rrf((lexical, nearest), (w, 1 - w))
-            hits = [(s, *self.docs[s]) for s in order[:max(k, rerank_top if self.rerank else k)]]
+            hits = [(s, *self.docs[s]) for s in order[:max(k, rerank_top) if reread else k]]
         scores = None
-        if self.rerank and hits:  # the slow model runs outside the lock, so writers are not blocked
+        if reread and hits:  # the slow model runs outside the lock, so writers are not blocked
             scores = self.rerank(query, [h[2] for h in hits])
             best = top_k(scores, len(hits))
             hits, scores = [hits[i] for i in best], [float(scores[i]) for i in best]

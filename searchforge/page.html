@@ -13,7 +13,8 @@
   p { margin: 4px 0; color: var(--soft); }
   form { display: flex; flex-wrap: wrap; gap: 8px; margin: 24px 0 12px; }
   input, select, button { font: inherit; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); color: inherit; }
-  input { flex: 1 1 300px; min-width: 0; }
+  [name=query] { flex: 1 1 300px; min-width: 0; }
+  label { flex-basis: 100%; color: var(--soft); font-size: 14px; }
   button { background: var(--mark); border-color: var(--mark); color: var(--page); cursor: pointer; }
   :focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
   ol { list-style: none; margin: 20px 0 0; padding: 0; }
@@ -33,6 +34,7 @@
       <option value="vector">Meaning only</option>
     </select>
     <button>Search</button>
+    <label><input type="checkbox" name="rerank"> Let a slower model reread the best 30</label>
   </form>
   <p id="time" role="status"></p>
   <ol></ol>
@@ -47,10 +49,10 @@
 
   $("form").onsubmit = async event => {
     event.preventDefault()
-    const { query, mode } = Object.fromEntries(new FormData(event.target))
+    const { query, mode, rerank } = Object.fromEntries(new FormData(event.target))
     $("#time").textContent = "Searching…"
     const start = performance.now()
-    const r = await fetch("/search", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ query, mode, k: 8 }) }).catch(() => null)
+    const r = await fetch("/search", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ query, mode, k: 8, rerank: !!rerank }) }).catch(() => null)
     if (!r?.ok) { $("#time").textContent = "The search failed. Is the server still running?"; return }
     const { results } = await r.json()
     $("ol").replaceChildren()
