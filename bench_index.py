@@ -14,7 +14,7 @@ import numpy as np
 from searchforge.data import load
 from searchforge.engine import SearchEngine, scan_is_faster
 from searchforge.hnsw import HNSW
-from searchforge.neural import Encoder
+from searchforge.neural import Encoder, Reranker
 from searchforge.pq import ProductQuantizer
 from searchforge.ranking import top_k
 
@@ -46,9 +46,10 @@ def whole_engine(data):
         db.upsert(docs[i:i + 100])
     e = {"documents": len(docs), "insert_per_second_without_embedding": round(len(docs) / (time.time() - start))}
     claims = [data.queries[q] for q in data.rels["test"]]
-    for mode in ("keyword", "vector", "hybrid"):
-        r = measure(lambda q: [h["id"] for h in db.search(q, mode=mode)], claims, [[0]] * len(claims))
-        e[mode] = {k: r[k] for k in ("ms_median", "ms_p95")}
+    db.rerank = Reranker().scores
+    for name, mode, reread, n in (("keyword", "keyword", 0, 300), ("vector", "vector", 0, 300), ("hybrid", "hybrid", 0, 300), ("hybrid + reranker", "hybrid", 30, 50)):
+        r = measure(lambda q: [h["id"] for h in db.search(q, mode=mode, rerank_top=reread)], claims[:n], [[0]] * n)
+        e[name] = {k: r[k] for k in ("ms_median", "ms_p95")}
     db.close()
     for name in ("restart_from_log_seconds", "restart_from_checkpoint_seconds"):
         start = time.time()

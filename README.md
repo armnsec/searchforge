@@ -1,7 +1,7 @@
 # SearchForge
 
 A small search database that understands both exact words and meaning. It stores documents safely on disk, finds them with
-keywords (BM25) and with a neural network (vectors), merges both lists and lets a second, more careful model reorder the best hits.
+keywords (BM25) and with a neural network (vectors), merges both lists and, if asked, lets a slower and more careful model reorder the best hits.
 
 All algorithms are implemented in this repository with NumPy and PyTorch. No search engine, vector database or training framework is used.
 Two public models supply the starting weights.
@@ -21,18 +21,18 @@ Two public models supply the starting weights.
 ## How a search runs
 
 ```mermaid
-flowchart LR
-    Q[Question] --> F{Filter?}
-    F --> K[BM25<br>best 100]
-    F --> E[Encoder<br>384 numbers]
-    E --> P{Planner}
-    P -->|many documents pass| G[HNSW graph]
-    P -->|few documents pass| S[Compare all of them]
+flowchart TD
+    Q[Question] --> K[BM25<br>best 100]
+    Q --> E[Encoder<br>384 numbers]
+    E --> P{How many documents<br>pass the filter?}
+    P -->|many| G[HNSW graph]
+    P -->|few| S[Compare all of them]
     K --> R[Rank fusion]
     G --> R
     S --> R
-    R --> X[Reranker reads<br>the best hits]
-    X --> A[Answer with the reasons:<br>keyword rank, vector rank, score]
+    R --> A[Answer with the reasons:<br>keyword rank, vector rank]
+    R -.->|only when asked| X[Reranker rereads the best 30]
+    X -.-> A
 ```
 
 ## Does it find the right documents?
@@ -94,8 +94,11 @@ Measured on 44,861 sentence vectors (384 numbers each) from the same abstracts, 
 | 4,555 (10 %) | 13.2 ms | **3.0 ms** | compare all |
 | 472 (1 %) | 107.9 ms | **0.1 ms** | compare all |
 
-The whole database with 5,183 abstracts: a hybrid search takes 16 ms (median), most of it for turning the question into a vector. A restart takes 1.1 s with a saved
-graph and 17.8 s when everything is rebuilt from the log. It stores 238 documents per second, each one forced to disk, without counting the neural network.
+The whole database with 5,183 abstracts: a hybrid search takes 15 ms (median), most of it for turning the question into a vector. A restart takes 0.9 s with a saved
+graph and 10 s when everything is rebuilt from the log. It stores 400 documents per second, each one forced to disk, without counting the neural network.
+
+**The reranker costs more than it gives.** Reading the best 30 abstracts takes 825 ms, 56 times as long as the search itself, for a gain that is not proven here.
+So the API and the page use it only when asked.
 
 ## What happens when the power fails?
 

@@ -24,7 +24,7 @@ def main():
         db.checkpoint()
         print()
     print(f"\n{question}\n")
-    for n, hit in enumerate(db.search(question, k=5, rerank_top=30), 1):
+    for n, hit in enumerate(db.search(question, k=5), 1):
         print(f"{n}. {hit['meta']['title']}\n   keyword rank {hit['keyword_rank'] or '-'}, vector rank {hit['vector_rank'] or '-'}, reranker {hit['rerank_score']:.2f}")
     db.close()
 
