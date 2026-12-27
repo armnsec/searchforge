@@ -1,5 +1,7 @@
 # SearchForge
 
+[![tests](https://github.com/armnsec/searchforge/actions/workflows/tests.yml/badge.svg)](https://github.com/armnsec/searchforge/actions/workflows/tests.yml)
+
 A small search database that understands both exact words and meaning. It stores documents safely on disk, finds them with
 keywords (BM25) and with a neural network (vectors), merges both lists and, if asked, lets a slower and more careful model reorder the best hits.
 
