@@ -1,0 +1,61 @@
+{
+  "seed": 0,
+  "fit_queries": 649,
+  "dev_queries": 160,
+  "dev_pool_docs": 1147,
+  "trainable_parameters": 663552,
+  "total_parameters": 23376768,
+  "history": [
+    {
+      "stage": "base model",
+      "dev_pool_ndcg@10": 0.7047468333450939
+    },
+    {
+      "stage": "titles",
+      "epoch": 1,
+      "loss": 0.026768026312951138,
+      "dev_pool_ndcg@10": 0.7177340846531944,
+      "seconds": 692,
+      "saved": true
+    },
+    {
+      "stage": "claims",
+      "epoch": 1,
+      "loss": 0.5594485092908144,
+      "dev_pool_ndcg@10": 0.7152825833299867,
+      "seconds": 203
+    },
+    {
+      "stage": "claims",
+      "epoch": 2,
+      "loss": 0.46797668412327764,
+      "dev_pool_ndcg@10": 0.7429100604053074,
+      "seconds": 237,
+      "saved": true
+    },
+    {
+      "stage": "claims",
+      "epoch": 3,
+      "loss": 0.38588932137936355,
+      "dev_pool_ndcg@10": 0.7512387850473645,
+      "seconds": 288,
+      "saved": true
+    },
+    {
+      "stage": "claims",
+      "epoch": 4,
+      "loss": 0.2897988401353359,
+      "dev_pool_ndcg@10": 0.7527710330612886,
+      "seconds": 331,
+      "saved": true
+    },
+    {
+      "stage": "claims",
+      "epoch": 5,
+      "loss": 0.2994874631986022,
+      "dev_pool_ndcg@10": 0.7539032180495714,
+      "seconds": 344,
+      "saved": true
+    }
+  ]
+}
