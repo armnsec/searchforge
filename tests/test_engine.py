@@ -63,6 +63,7 @@ def test_reranker_has_the_last_word(tmp_path):
     e = SearchEngine(tmp_path, embed, rerank=lambda q, ts: np.array([len(t) for t in ts], float))
     e.upsert(DOCS)
     assert e.search("cats", k=1)[0]["id"] == max(DOCS, key=lambda d: len(d["text"]))["id"]
+    assert e.search("cats", k=1, rerank_top=0)[0]["rerank_score"] is None  # switched off for this search
     e.close()
 
 
@@ -186,6 +187,8 @@ def test_http_api(engine):
     c = TestClient(create_app(engine))
     assert c.post("/docs-batch", json=[{"id": "a/b", "text": "zebras graze"}]).json() == {"stored": 1}
     assert c.post("/search", json={"query": "zebras", "k": 1}).json()["results"][0]["id"] == "a/b"
+    engine.rerank = lambda q, ts: np.ones(len(ts))
+    assert [c.post("/search", json={"query": "cats", "rerank": on}).json()["results"][0]["rerank_score"] for on in (False, True)] == [None, 1.0]
     assert c.post("/search", json={"query": "x", "where": {"year": {"bad": 1}}}).status_code == 422
     assert c.post("/search", json={"query": ""}).status_code == 422
     assert c.delete("/documents/nope").status_code == 404 and c.delete("/documents/a/b").status_code == 200
