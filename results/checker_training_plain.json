@@ -1,0 +1,165 @@
+{
+ "final": {
+  "base": "microsoft/BiomedNLP-BiomedBERT-base-uncased-abstract",
+  "trained_numbers": 2657284,
+  "wikipedia": {
+   "rows": 176470,
+   "unseen_rows": 9642,
+   "epochs": [
+    {
+     "right": 0.8503422526446796,
+     "f1": 0.8282562278274398,
+     "refuted_f1": 0.742671009771987,
+     "proof first": 0.929030662710188
+    },
+    {
+     "right": 0.8624766645924082,
+     "f1": 0.8426574644575582,
+     "refuted_f1": 0.7678331090174967,
+     "proof first": 0.9342235410484668
+    },
+    {
+     "right": 0.8679734494918067,
+     "f1": 0.850805639791549,
+     "refuted_f1": 0.7841094106154347,
+     "proof first": 0.9369436201780416
+    }
+   ],
+   "proof first by shared words": 0.8039070227497527
+  },
+  "science": {
+   "epochs": 6,
+   "by_epoch": [
+    {
+     "limit": 0.05,
+     "right": 0.5925233644859813,
+     "f1": 0.5315145966443301,
+     "refuted_f1": 0.3125,
+     "mark_limit": 0.05,
+     "sentence_f1": 0.43106457242582896
+    },
+    {
+     "limit": 0.25,
+     "right": 0.6897196261682244,
+     "f1": 0.6397662153725738,
+     "refuted_f1": 0.4470588235294118,
+     "mark_limit": 0.25,
+     "sentence_f1": 0.586687306501548
+    },
+    {
+     "limit": 0.5,
+     "right": 0.7009345794392523,
+     "f1": 0.6658572816467553,
+     "refuted_f1": 0.518918918918919,
+     "mark_limit": 0.15,
+     "sentence_f1": 0.6220362622036262
+    },
+    {
+     "limit": 0.05,
+     "right": 0.6878504672897197,
+     "f1": 0.6527649092501512,
+     "refuted_f1": 0.5053763440860215,
+     "mark_limit": 0.15,
+     "sentence_f1": 0.6122754491017964
+    },
+    {
+     "limit": 0.05,
+     "right": 0.6766355140186916,
+     "f1": 0.6440520082676945,
+     "refuted_f1": 0.5025641025641026,
+     "mark_limit": 0.35,
+     "sentence_f1": 0.6239113222486145
+    },
+    {
+     "limit": 0.225,
+     "right": 0.7009345794392523,
+     "f1": 0.6723433730012677,
+     "refuted_f1": 0.5454545454545454,
+     "mark_limit": 0.3,
+     "sentence_f1": 0.6190845616757176
+    },
+    {
+     "limit": 0.075,
+     "right": 0.6953271028037383,
+     "f1": 0.6668042904857128,
+     "refuted_f1": 0.5314009661835749,
+     "mark_limit": 0.2,
+     "sentence_f1": 0.6293494704992436
+    },
+    {
+     "limit": 0.05,
+     "right": 0.6878504672897197,
+     "f1": 0.6576951686395227,
+     "refuted_f1": 0.5257731958762887,
+     "mark_limit": 0.3,
+     "sentence_f1": 0.633693972179289
+    },
+    {
+     "limit": 0.05,
+     "right": 0.6990654205607477,
+     "f1": 0.6648814972081906,
+     "refuted_f1": 0.5154639175257731,
+     "mark_limit": 0.2,
+     "sentence_f1": 0.6257668711656442
+    }
+   ],
+   "limit": 0.075,
+   "right": 0.6953271028037383,
+   "f1": 0.6668042904857128,
+   "refuted_f1": 0.5314009661835749,
+   "mark_limit": 0.2,
+   "sentence_f1": 0.6293494704992436,
+   "settings chosen on the other parts": {
+    "right": 0.6822429906542056,
+    "f1": 0.651891770616567,
+    "refuted_f1": 0.5123152709359606
+   },
+   "sentence_f1 by shared words": 0.45530393325387364,
+   "table": [
+    [
+     154,
+     25,
+     39
+    ],
+    [
+     25,
+     55,
+     22
+    ],
+    [
+     27,
+     25,
+     163
+    ]
+   ]
+  },
+  "data": {
+   "wikipedia": {
+    "rows": 228277,
+    "same claim and proof again": 91,
+    "proof from several pages": 27326,
+    "proof is empty, a fragment or a whole page": 828,
+    "claim has fewer than three words": 79,
+    "text with parser marks": 13908,
+    "different sentences": 44063,
+    "claims with more than one label": 592,
+    "rows kept": 186112
+   },
+   "science": {
+    "claims in the training part": 809,
+    "near copies of a test claim, left out": 153,
+    "test claims": 300,
+    "claims about a paper of a test claim, left out too": 121,
+    "claims per fold": [
+     107,
+     107,
+     107,
+     107,
+     107
+    ]
+   }
+  },
+  "minutes": 87,
+  "device": "Tesla T4"
+ }
+}

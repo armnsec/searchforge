@@ -2,9 +2,10 @@
 
 Stage 1 needs no labels: a paper's title should land close to its own abstract.
 Stage 2 uses the labelled `fit` claims plus hard negatives: papers that look right to BM25 or the base model but are not.
-The best checkpoint is picked on `dev` claims. `test` claims are never read here.
+The best checkpoint is picked on `dev` claims. `test` claims are used only to leave out training
+claims that nearly repeat them.
 
-    python train_retriever.py      # about 40 minutes on a 6-core laptop CPU, writes adapters/retriever.npz
+    python train_retriever.py      # about 16 minutes on a 6-core laptop CPU, writes adapters/retriever.npz
 """
 import json
 import math

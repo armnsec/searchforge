@@ -4,7 +4,10 @@ import numpy as np
 
 def top_k(scores, k):
     """Indices of the k best scores, best first. Ties go to the lower index so runs are repeatable."""
-    return np.lexsort((np.arange(len(scores)), -scores))[:k]
+    best = np.arange(len(scores))
+    if k < len(scores):  # sorting all of them would take longer than comparing the vectors
+        best = np.flatnonzero(scores >= np.partition(scores, -k)[-k]) if k else best[:0]
+    return best[np.lexsort((best, -scores[best]))[:k]]
 
 
 def weighted_rrf(rankings, weights, k=60):

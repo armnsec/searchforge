@@ -1,0 +1,1424 @@
+{
+ "claims": 300,
+ "verdicts": {
+  "no proof": 112,
+  "supported": 124,
+  "refuted": 64
+ },
+ "limit": 0.2,
+ "mark_limit": 0.55,
+ "whole way": {
+  "right": {
+   "k": 205,
+   "n": 300,
+   "share": 0.6833333333333333,
+   "ci95": [
+    0.63,
+    0.7333333333333333
+   ]
+  },
+  "f1": 0.648623882969234,
+  "refuted_f1": 0.46774193548387094,
+  "claims with a proof: right verdict and right proof": {
+   "k": 96,
+   "n": 188,
+   "share": 0.5106382978723404,
+   "ci95": [
+    0.43617021276595747,
+    0.5797872340425532
+   ]
+  },
+  "right when it says supported or refuted": {
+   "k": 124,
+   "n": 191,
+   "share": 0.6492146596858639,
+   "ci95": [
+    0.581151832460733,
+    0.7172774869109948
+   ]
+  },
+  "table": {
+   "supported": {
+    "supported": 95,
+    "refuted": 18,
+    "no proof": 11
+   },
+   "refuted": {
+    "supported": 18,
+    "refuted": 29,
+    "no proof": 17
+   },
+   "no proof": {
+    "supported": 18,
+    "refuted": 13,
+    "no proof": 81
+   }
+  }
+ },
+ "compare": {
+  "always the most frequent verdict": {
+   "right": {
+    "k": 124,
+    "n": 300,
+    "share": 0.41333333333333333,
+    "ci95": [
+     0.3566666666666667,
+     0.47
+    ]
+   },
+   "f1": 0.19496855345911948,
+   "refuted_f1": 0.0
+  },
+  "words of the claim only, no paper": {
+   "right": {
+    "k": 127,
+    "n": 300,
+    "share": 0.42333333333333334,
+    "ci95": [
+     0.36666666666666664,
+     0.48
+    ]
+   },
+   "f1": 0.3882157571034761,
+   "refuted_f1": 0.22807017543859648
+  }
+ },
+ "better than the words of the claim": {
+  "diff": 0.26,
+  "ci95": [
+   0.18333333333333332,
+   0.3333333333333333
+  ]
+ },
+ "right paper given": {
+  "papers": 209,
+  "verdict": {
+   "k": 128,
+   "n": 209,
+   "share": 0.6124401913875598,
+   "ci95": [
+    0.5454545454545454,
+    0.6794258373205742
+   ]
+  },
+  "supported or refuted": {
+   "k": 155,
+   "n": 209,
+   "share": 0.7416267942583732,
+   "ci95": [
+    0.6794258373205742,
+    0.7990430622009569
+   ]
+  },
+  "sentences": {
+   "precision": 0.635678391959799,
+   "recall": 0.6912568306010929,
+   "f1": 0.662303664921466
+  },
+  "sentences, the three with most words of the claim": {
+   "precision": 0.3349282296650718,
+   "recall": 0.5737704918032787,
+   "f1": 0.4229607250755287
+  }
+ },
+ "paper that people read and that proves nothing": {
+  "k": 108,
+  "n": 130,
+  "share": 0.8307692307692308,
+  "ci95": [
+   0.7692307692307693,
+   0.8923076923076924
+  ]
+ },
+ "paper found by the search": {
+  "k": 181,
+  "n": 188,
+  "share": 0.9627659574468085,
+  "ci95": [
+   0.9361702127659575,
+   0.9893617021276596
+  ]
+ },
+ "official SciFact measures": {
+  "papers, verdict": {
+   "precision": 0.467680608365019,
+   "recall": 0.5885167464114832,
+   "f1": 0.5211864406779662,
+   "ci95": [
+    0.46392386313138795,
+    0.574206885791554
+   ]
+  },
+  "papers, verdict and proof": {
+   "precision": 0.42585551330798477,
+   "recall": 0.5358851674641149,
+   "f1": 0.4745762711864407,
+   "ci95": [
+    0.41885628012925785,
+    0.5300099895347731
+   ]
+  },
+  "sentences, proof": {
+   "precision": 0.3574074074074074,
+   "recall": 0.5273224043715847,
+   "f1": 0.4260485651214128,
+   "ci95": [
+    0.3826951426131967,
+    0.4750455649260689
+   ]
+  },
+  "sentences, proof and verdict": {
+   "precision": 0.2740740740740741,
+   "recall": 0.40437158469945356,
+   "f1": 0.32671081677704195,
+   "ci95": [
+    0.2853903116322123,
+    0.37338409617598656
+   ]
+  }
+ },
+ "official SciFact measures, the three sentences with most words of the claim": {
+  "papers, verdict": {
+   "precision": 0.467680608365019,
+   "recall": 0.5885167464114832,
+   "f1": 0.5211864406779662
+  },
+  "papers, verdict and proof": {
+   "precision": 0.35361216730038025,
+   "recall": 0.4449760765550239,
+   "f1": 0.3940677966101695
+  },
+  "sentences, proof": {
+   "precision": 0.1888466413181242,
+   "recall": 0.40710382513661203,
+   "f1": 0.258008658008658
+  },
+  "sentences, proof and verdict": {
+   "precision": 0.1444866920152091,
+   "recall": 0.3114754098360656,
+   "f1": 0.1974025974025974
+  }
+ },
+ "with the sentences of the page": {
+  "right": {
+   "k": 205,
+   "n": 300,
+   "share": 0.6833333333333333,
+   "ci95": [
+    0.63,
+    0.7333333333333333
+   ]
+  },
+  "papers split in the same way": {
+   "k": 4617,
+   "n": 5183,
+   "share": 0.8907968358093769,
+   "ci95": [
+    0.8821146054408644,
+    0.8992861277252556
+   ]
+  }
+ },
+ "per_claim": {
+  "1": [
+   "no proof",
+   "no proof"
+  ],
+  "3": [
+   "supported",
+   "no proof"
+  ],
+  "5": [
+   "supported",
+   "no proof"
+  ],
+  "13": [
+   "no proof",
+   "no proof"
+  ],
+  "36": [
+   "no proof",
+   "no proof"
+  ],
+  "42": [
+   "refuted",
+   "refuted"
+  ],
+  "48": [
+   "refuted",
+   "refuted"
+  ],
+  "49": [
+   "supported",
+   "supported"
+  ],
+  "50": [
+   "supported",
+   "supported"
+  ],
+  "51": [
+   "refuted",
+   "supported"
+  ],
+  "53": [
+   "supported",
+   "supported"
+  ],
+  "54": [
+   "refuted",
+   "no proof"
+  ],
+  "56": [
+   "supported",
+   "supported"
+  ],
+  "57": [
+   "refuted",
+   "supported"
+  ],
+  "70": [
+   "supported",
+   "supported"
+  ],
+  "72": [
+   "no proof",
+   "supported"
+  ],
+  "75": [
+   "no proof",
+   "no proof"
+  ],
+  "94": [
+   "no proof",
+   "no proof"
+  ],
+  "99": [
+   "no proof",
+   "no proof"
+  ],
+  "100": [
+   "supported",
+   "refuted"
+  ],
+  "113": [
+   "supported",
+   "supported"
+  ],
+  "115": [
+   "refuted",
+   "no proof"
+  ],
+  "118": [
+   "supported",
+   "refuted"
+  ],
+  "124": [
+   "supported",
+   "supported"
+  ],
+  "127": [
+   "no proof",
+   "no proof"
+  ],
+  "128": [
+   "no proof",
+   "no proof"
+  ],
+  "129": [
+   "refuted",
+   "supported"
+  ],
+  "130": [
+   "supported",
+   "supported"
+  ],
+  "132": [
+   "no proof",
+   "no proof"
+  ],
+  "133": [
+   "supported",
+   "supported"
+  ],
+  "137": [
+   "supported",
+   "supported"
+  ],
+  "141": [
+   "supported",
+   "supported"
+  ],
+  "142": [
+   "refuted",
+   "refuted"
+  ],
+  "143": [
+   "supported",
+   "supported"
+  ],
+  "146": [
+   "supported",
+   "supported"
+  ],
+  "148": [
+   "supported",
+   "supported"
+  ],
+  "163": [
+   "supported",
+   "supported"
+  ],
+  "171": [
+   "refuted",
+   "refuted"
+  ],
+  "179": [
+   "supported",
+   "supported"
+  ],
+  "180": [
+   "refuted",
+   "supported"
+  ],
+  "183": [
+   "refuted",
+   "supported"
+  ],
+  "185": [
+   "refuted",
+   "no proof"
+  ],
+  "198": [
+   "no proof",
+   "no proof"
+  ],
+  "208": [
+   "supported",
+   "refuted"
+  ],
+  "212": [
+   "refuted",
+   "no proof"
+  ],
+  "213": [
+   "no proof",
+   "refuted"
+  ],
+  "216": [
+   "refuted",
+   "refuted"
+  ],
+  "217": [
+   "supported",
+   "supported"
+  ],
+  "218": [
+   "supported",
+   "supported"
+  ],
+  "219": [
+   "refuted",
+   "refuted"
+  ],
+  "230": [
+   "supported",
+   "no proof"
+  ],
+  "232": [
+   "no proof",
+   "no proof"
+  ],
+  "233": [
+   "refuted",
+   "refuted"
+  ],
+  "236": [
+   "supported",
+   "supported"
+  ],
+  "237": [
+   "no proof",
+   "no proof"
+  ],
+  "238": [
+   "no proof",
+   "no proof"
+  ],
+  "239": [
+   "supported",
+   "no proof"
+  ],
+  "248": [
+   "supported",
+   "supported"
+  ],
+  "249": [
+   "refuted",
+   "refuted"
+  ],
+  "261": [
+   "supported",
+   "supported"
+  ],
+  "268": [
+   "no proof",
+   "refuted"
+  ],
+  "269": [
+   "no proof",
+   "refuted"
+  ],
+  "274": [
+   "refuted",
+   "supported"
+  ],
+  "275": [
+   "supported",
+   "supported"
+  ],
+  "279": [
+   "supported",
+   "supported"
+  ],
+  "294": [
+   "no proof",
+   "no proof"
+  ],
+  "295": [
+   "supported",
+   "supported"
+  ],
+  "298": [
+   "supported",
+   "supported"
+  ],
+  "300": [
+   "no proof",
+   "no proof"
+  ],
+  "303": [
+   "no proof",
+   "supported"
+  ],
+  "312": [
+   "no proof",
+   "no proof"
+  ],
+  "314": [
+   "supported",
+   "supported"
+  ],
+  "324": [
+   "no proof",
+   "no proof"
+  ],
+  "327": [
+   "supported",
+   "supported"
+  ],
+  "338": [
+   "refuted",
+   "refuted"
+  ],
+  "343": [
+   "supported",
+   "refuted"
+  ],
+  "350": [
+   "no proof",
+   "supported"
+  ],
+  "354": [
+   "no proof",
+   "refuted"
+  ],
+  "362": [
+   "no proof",
+   "no proof"
+  ],
+  "380": [
+   "supported",
+   "supported"
+  ],
+  "384": [
+   "no proof",
+   "refuted"
+  ],
+  "385": [
+   "supported",
+   "supported"
+  ],
+  "386": [
+   "supported",
+   "supported"
+  ],
+  "388": [
+   "no proof",
+   "no proof"
+  ],
+  "399": [
+   "supported",
+   "supported"
+  ],
+  "410": [
+   "no proof",
+   "refuted"
+  ],
+  "411": [
+   "no proof",
+   "refuted"
+  ],
+  "415": [
+   "supported",
+   "supported"
+  ],
+  "421": [
+   "no proof",
+   "no proof"
+  ],
+  "431": [
+   "supported",
+   "no proof"
+  ],
+  "436": [
+   "supported",
+   "supported"
+  ],
+  "437": [
+   "no proof",
+   "no proof"
+  ],
+  "439": [
+   "no proof",
+   "no proof"
+  ],
+  "440": [
+   "no proof",
+   "no proof"
+  ],
+  "443": [
+   "supported",
+   "supported"
+  ],
+  "452": [
+   "refuted",
+   "refuted"
+  ],
+  "475": [
+   "supported",
+   "no proof"
+  ],
+  "478": [
+   "no proof",
+   "supported"
+  ],
+  "491": [
+   "no proof",
+   "no proof"
+  ],
+  "501": [
+   "supported",
+   "refuted"
+  ],
+  "502": [
+   "no proof",
+   "no proof"
+  ],
+  "507": [
+   "no proof",
+   "supported"
+  ],
+  "508": [
+   "no proof",
+   "no proof"
+  ],
+  "513": [
+   "refuted",
+   "supported"
+  ],
+  "514": [
+   "no proof",
+   "supported"
+  ],
+  "516": [
+   "refuted",
+   "refuted"
+  ],
+  "517": [
+   "no proof",
+   "no proof"
+  ],
+  "521": [
+   "supported",
+   "refuted"
+  ],
+  "525": [
+   "supported",
+   "supported"
+  ],
+  "527": [
+   "no proof",
+   "no proof"
+  ],
+  "528": [
+   "supported",
+   "supported"
+  ],
+  "532": [
+   "refuted",
+   "refuted"
+  ],
+  "533": [
+   "supported",
+   "refuted"
+  ],
+  "535": [
+   "no proof",
+   "supported"
+  ],
+  "536": [
+   "supported",
+   "supported"
+  ],
+  "539": [
+   "supported",
+   "supported"
+  ],
+  "540": [
+   "supported",
+   "supported"
+  ],
+  "544": [
+   "no proof",
+   "no proof"
+  ],
+  "549": [
+   "supported",
+   "supported"
+  ],
+  "551": [
+   "no proof",
+   "refuted"
+  ],
+  "552": [
+   "no proof",
+   "supported"
+  ],
+  "554": [
+   "no proof",
+   "no proof"
+  ],
+  "560": [
+   "no proof",
+   "supported"
+  ],
+  "569": [
+   "supported",
+   "no proof"
+  ],
+  "575": [
+   "no proof",
+   "no proof"
+  ],
+  "577": [
+   "no proof",
+   "no proof"
+  ],
+  "578": [
+   "refuted",
+   "supported"
+  ],
+  "587": [
+   "no proof",
+   "no proof"
+  ],
+  "589": [
+   "supported",
+   "refuted"
+  ],
+  "593": [
+   "supported",
+   "refuted"
+  ],
+  "597": [
+   "supported",
+   "supported"
+  ],
+  "598": [
+   "refuted",
+   "no proof"
+  ],
+  "613": [
+   "supported",
+   "refuted"
+  ],
+  "619": [
+   "refuted",
+   "refuted"
+  ],
+  "623": [
+   "no proof",
+   "no proof"
+  ],
+  "628": [
+   "no proof",
+   "supported"
+  ],
+  "636": [
+   "supported",
+   "supported"
+  ],
+  "637": [
+   "no proof",
+   "no proof"
+  ],
+  "641": [
+   "supported",
+   "supported"
+  ],
+  "644": [
+   "no proof",
+   "no proof"
+  ],
+  "649": [
+   "no proof",
+   "no proof"
+  ],
+  "659": [
+   "no proof",
+   "no proof"
+  ],
+  "660": [
+   "no proof",
+   "no proof"
+  ],
+  "674": [
+   "refuted",
+   "refuted"
+  ],
+  "684": [
+   "no proof",
+   "no proof"
+  ],
+  "690": [
+   "no proof",
+   "no proof"
+  ],
+  "691": [
+   "no proof",
+   "refuted"
+  ],
+  "692": [
+   "refuted",
+   "no proof"
+  ],
+  "693": [
+   "supported",
+   "supported"
+  ],
+  "700": [
+   "no proof",
+   "no proof"
+  ],
+  "702": [
+   "no proof",
+   "no proof"
+  ],
+  "715": [
+   "no proof",
+   "no proof"
+  ],
+  "716": [
+   "no proof",
+   "no proof"
+  ],
+  "718": [
+   "refuted",
+   "no proof"
+  ],
+  "721": [
+   "supported",
+   "supported"
+  ],
+  "723": [
+   "supported",
+   "supported"
+  ],
+  "727": [
+   "no proof",
+   "no proof"
+  ],
+  "728": [
+   "refuted",
+   "no proof"
+  ],
+  "729": [
+   "supported",
+   "supported"
+  ],
+  "742": [
+   "supported",
+   "refuted"
+  ],
+  "743": [
+   "refuted",
+   "refuted"
+  ],
+  "744": [
+   "supported",
+   "supported"
+  ],
+  "756": [
+   "supported",
+   "supported"
+  ],
+  "759": [
+   "refuted",
+   "supported"
+  ],
+  "768": [
+   "no proof",
+   "no proof"
+  ],
+  "770": [
+   "supported",
+   "refuted"
+  ],
+  "775": [
+   "no proof",
+   "no proof"
+  ],
+  "781": [
+   "refuted",
+   "refuted"
+  ],
+  "783": [
+   "no proof",
+   "refuted"
+  ],
+  "784": [
+   "supported",
+   "supported"
+  ],
+  "785": [
+   "no proof",
+   "no proof"
+  ],
+  "793": [
+   "refuted",
+   "refuted"
+  ],
+  "800": [
+   "no proof",
+   "supported"
+  ],
+  "805": [
+   "supported",
+   "supported"
+  ],
+  "808": [
+   "supported",
+   "no proof"
+  ],
+  "811": [
+   "refuted",
+   "no proof"
+  ],
+  "814": [
+   "no proof",
+   "supported"
+  ],
+  "820": [
+   "no proof",
+   "no proof"
+  ],
+  "821": [
+   "no proof",
+   "no proof"
+  ],
+  "823": [
+   "supported",
+   "supported"
+  ],
+  "830": [
+   "no proof",
+   "no proof"
+  ],
+  "831": [
+   "no proof",
+   "no proof"
+  ],
+  "832": [
+   "supported",
+   "supported"
+  ],
+  "834": [
+   "no proof",
+   "no proof"
+  ],
+  "837": [
+   "supported",
+   "supported"
+  ],
+  "839": [
+   "supported",
+   "supported"
+  ],
+  "845": [
+   "supported",
+   "supported"
+  ],
+  "847": [
+   "refuted",
+   "supported"
+  ],
+  "852": [
+   "refuted",
+   "refuted"
+  ],
+  "859": [
+   "refuted",
+   "no proof"
+  ],
+  "870": [
+   "no proof",
+   "refuted"
+  ],
+  "873": [
+   "refuted",
+   "refuted"
+  ],
+  "879": [
+   "refuted",
+   "no proof"
+  ],
+  "880": [
+   "supported",
+   "supported"
+  ],
+  "882": [
+   "refuted",
+   "refuted"
+  ],
+  "887": [
+   "no proof",
+   "no proof"
+  ],
+  "903": [
+   "refuted",
+   "refuted"
+  ],
+  "904": [
+   "supported",
+   "supported"
+  ],
+  "907": [
+   "no proof",
+   "supported"
+  ],
+  "911": [
+   "supported",
+   "supported"
+  ],
+  "913": [
+   "no proof",
+   "supported"
+  ],
+  "914": [
+   "no proof",
+   "supported"
+  ],
+  "921": [
+   "supported",
+   "supported"
+  ],
+  "922": [
+   "refuted",
+   "refuted"
+  ],
+  "936": [
+   "supported",
+   "supported"
+  ],
+  "956": [
+   "no proof",
+   "no proof"
+  ],
+  "957": [
+   "supported",
+   "supported"
+  ],
+  "960": [
+   "supported",
+   "supported"
+  ],
+  "967": [
+   "supported",
+   "supported"
+  ],
+  "971": [
+   "supported",
+   "supported"
+  ],
+  "975": [
+   "no proof",
+   "no proof"
+  ],
+  "982": [
+   "supported",
+   "supported"
+  ],
+  "985": [
+   "supported",
+   "supported"
+  ],
+  "993": [
+   "refuted",
+   "supported"
+  ],
+  "1012": [
+   "supported",
+   "supported"
+  ],
+  "1014": [
+   "no proof",
+   "no proof"
+  ],
+  "1019": [
+   "supported",
+   "supported"
+  ],
+  "1020": [
+   "supported",
+   "supported"
+  ],
+  "1021": [
+   "refuted",
+   "refuted"
+  ],
+  "1024": [
+   "supported",
+   "no proof"
+  ],
+  "1029": [
+   "refuted",
+   "supported"
+  ],
+  "1041": [
+   "refuted",
+   "refuted"
+  ],
+  "1049": [
+   "refuted",
+   "no proof"
+  ],
+  "1062": [
+   "supported",
+   "supported"
+  ],
+  "1086": [
+   "supported",
+   "supported"
+  ],
+  "1088": [
+   "refuted",
+   "supported"
+  ],
+  "1089": [
+   "supported",
+   "supported"
+  ],
+  "1099": [
+   "no proof",
+   "supported"
+  ],
+  "1100": [
+   "no proof",
+   "refuted"
+  ],
+  "1104": [
+   "supported",
+   "refuted"
+  ],
+  "1107": [
+   "supported",
+   "supported"
+  ],
+  "1110": [
+   "refuted",
+   "no proof"
+  ],
+  "1121": [
+   "supported",
+   "supported"
+  ],
+  "1130": [
+   "refuted",
+   "refuted"
+  ],
+  "1132": [
+   "supported",
+   "supported"
+  ],
+  "1137": [
+   "refuted",
+   "supported"
+  ],
+  "1140": [
+   "refuted",
+   "supported"
+  ],
+  "1144": [
+   "refuted",
+   "refuted"
+  ],
+  "1146": [
+   "supported",
+   "refuted"
+  ],
+  "1150": [
+   "supported",
+   "supported"
+  ],
+  "1163": [
+   "supported",
+   "refuted"
+  ],
+  "1175": [
+   "no proof",
+   "no proof"
+  ],
+  "1179": [
+   "no proof",
+   "no proof"
+  ],
+  "1180": [
+   "supported",
+   "supported"
+  ],
+  "1185": [
+   "supported",
+   "supported"
+  ],
+  "1187": [
+   "supported",
+   "supported"
+  ],
+  "1191": [
+   "no proof",
+   "no proof"
+  ],
+  "1194": [
+   "no proof",
+   "no proof"
+  ],
+  "1196": [
+   "no proof",
+   "no proof"
+  ],
+  "1197": [
+   "no proof",
+   "no proof"
+  ],
+  "1199": [
+   "no proof",
+   "no proof"
+  ],
+  "1200": [
+   "no proof",
+   "no proof"
+  ],
+  "1202": [
+   "supported",
+   "supported"
+  ],
+  "1204": [
+   "no proof",
+   "no proof"
+  ],
+  "1207": [
+   "no proof",
+   "refuted"
+  ],
+  "1213": [
+   "no proof",
+   "no proof"
+  ],
+  "1216": [
+   "supported",
+   "supported"
+  ],
+  "1221": [
+   "refuted",
+   "no proof"
+  ],
+  "1225": [
+   "supported",
+   "supported"
+  ],
+  "1226": [
+   "no proof",
+   "no proof"
+  ],
+  "1232": [
+   "refuted",
+   "supported"
+  ],
+  "1241": [
+   "supported",
+   "supported"
+  ],
+  "1245": [
+   "no proof",
+   "no proof"
+  ],
+  "1259": [
+   "supported",
+   "supported"
+  ],
+  "1262": [
+   "supported",
+   "supported"
+  ],
+  "1266": [
+   "supported",
+   "supported"
+  ],
+  "1270": [
+   "refuted",
+   "supported"
+  ],
+  "1271": [
+   "supported",
+   "supported"
+  ],
+  "1272": [
+   "no proof",
+   "no proof"
+  ],
+  "1273": [
+   "supported",
+   "supported"
+  ],
+  "1274": [
+   "supported",
+   "supported"
+  ],
+  "1278": [
+   "no proof",
+   "no proof"
+  ],
+  "1279": [
+   "no proof",
+   "no proof"
+  ],
+  "1280": [
+   "no proof",
+   "no proof"
+  ],
+  "1281": [
+   "no proof",
+   "no proof"
+  ],
+  "1282": [
+   "no proof",
+   "no proof"
+  ],
+  "1290": [
+   "supported",
+   "refuted"
+  ],
+  "1292": [
+   "no proof",
+   "no proof"
+  ],
+  "1298": [
+   "supported",
+   "refuted"
+  ],
+  "1303": [
+   "refuted",
+   "no proof"
+  ],
+  "1316": [
+   "no proof",
+   "no proof"
+  ],
+  "1319": [
+   "supported",
+   "supported"
+  ],
+  "1320": [
+   "refuted",
+   "refuted"
+  ],
+  "1332": [
+   "no proof",
+   "no proof"
+  ],
+  "1335": [
+   "supported",
+   "no proof"
+  ],
+  "1336": [
+   "refuted",
+   "no proof"
+  ],
+  "1337": [
+   "supported",
+   "supported"
+  ],
+  "1339": [
+   "refuted",
+   "refuted"
+  ],
+  "1344": [
+   "no proof",
+   "supported"
+  ],
+  "1352": [
+   "supported",
+   "supported"
+  ],
+  "1359": [
+   "refuted",
+   "supported"
+  ],
+  "1362": [
+   "no proof",
+   "supported"
+  ],
+  "1363": [
+   "no proof",
+   "no proof"
+  ],
+  "1368": [
+   "supported",
+   "no proof"
+  ],
+  "1370": [
+   "refuted",
+   "refuted"
+  ],
+  "1379": [
+   "supported",
+   "supported"
+  ],
+  "1382": [
+   "refuted",
+   "no proof"
+  ],
+  "1385": [
+   "supported",
+   "supported"
+  ],
+  "1389": [
+   "supported",
+   "refuted"
+  ],
+  "1395": [
+   "no proof",
+   "no proof"
+  ]
+ }
+}

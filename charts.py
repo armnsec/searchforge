@@ -12,7 +12,8 @@ INK, SOFT, GRID, BLUE, ORANGE, AQUA = "#191919", "#666666", "#e6e6e6", "#257de0"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 10, "text.color": INK, "axes.labelcolor": SOFT, "xtick.color": SOFT, "ytick.color": INK,
                      "axes.edgecolor": GRID, "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRID, "axes.axisbelow": True})
 LABEL = {"bm25": "keywords (BM25)", "vectors, base": "vectors, base model", "hybrid, base": "keywords + base vectors", "vectors, fine-tuned": "vectors, fine-tuned here",
-         "hybrid, fine-tuned": "keywords + fine-tuned vectors", "hybrid, fine-tuned + reranker": "... + reranker"}
+         "hybrid, fine-tuned": "keywords + fine-tuned vectors", "hybrid, fine-tuned + reranker": "... + reranker",
+         "hybrid, fine-tuned, default settings": "keywords + fine-tuned, untuned settings"}
 PUBLISHED = {"bm25": 0.665, "vectors, base": 0.645}  # BEIR paper; official MTEB results for all-MiniLM-L6-v2
 
 
@@ -52,8 +53,8 @@ def index(r):
     for name, v in pq.items():
         ax.annotate(name, (v["ms_median"], 100 * v["recall@10"]), (9, -4), textcoords="offset points", color=SOFT, fontsize=9)
     ax.set_xscale("log")
-    ax.set_xlim(0.45, 60)  # room for the labels on the right
-    ax.set_xticks(ticks := [0.5, 1, 2, 5, 10, 20, 50], [f"{t:g}" for t in ticks])
+    ax.set_xlim(0.2, 40)  # room for the labels on the right
+    ax.set_xticks(ticks := [0.2, 0.5, 1, 2, 5, 10, 20], [f"{t:g}" for t in ticks])
     ax.minorticks_off()
     ax.set_xlabel("milliseconds per query (median, log scale)")
     ax.set_ylabel("% of the true 10 nearest found")

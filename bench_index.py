@@ -19,10 +19,11 @@ from searchforge.pq import ProductQuantizer
 from searchforge.ranking import top_k
 
 K = 10
+DEPTH, EF = 100, 200  # what the database asks the graph for in every search, see SearchEngine.search
 
 
 def measure(search, queries, truth):
-    """Median and 95th percentile time of a query, and the share of the true 10 nearest neighbours it finds."""
+    """Median and 95th percentile time of a query, and the share of the true nearest neighbours it finds."""
     search(queries[0])
     times, hits = [], 0
     for q, right in zip(queries, truth):
@@ -30,7 +31,7 @@ def measure(search, queries, truth):
         found = search(q)
         times.append((time.perf_counter() - start) * 1000)
         hits += len(set(found) & set(right))
-    return {"recall@10": hits / sum(len(t) for t in truth), "ms_median": float(np.median(times)), "ms_p95": float(np.percentile(times, 95))}
+    return {f"recall@{len(truth[0])}": hits / sum(len(t) for t in truth), "ms_median": float(np.median(times)), "ms_p95": float(np.percentile(times, 95))}
 
 
 def whole_engine(data):
@@ -99,14 +100,14 @@ def main():
     print("pq", out["pq"], flush=True)
 
     rng, out["filter"] = np.random.default_rng(0), {}
-    for share in (0.5, 0.25, 0.1, 0.01, 0.001):
+    for share in (0.9, 0.75, 0.5, 0.25, 0.1, 0.01):
         allowed = set(np.flatnonzero(rng.random(len(x)) < share).tolist())
         rows = np.array(sorted(allowed))
-        right = [rows[top_k(x[rows] @ q, K)].tolist() for q in queries]
+        right = [rows[top_k(x[rows] @ q, DEPTH)].tolist() for q in queries]
         out["filter"][share] = {
             "documents": len(allowed),
-            "graph": measure(lambda q: [s for _, s in index.search(q, K, 80, allowed)], queries, right),
-            "scan": measure(lambda q: [s for _, s in index.exact(q, K, allowed)], queries, right),
+            "graph": measure(lambda q: [s for _, s in index.search(q, DEPTH, EF, allowed)], queries, right),
+            "scan": measure(lambda q: [s for _, s in index.exact(q, DEPTH, allowed)], queries, right),
             "planner_picks": "scan" if scan_is_faster(len(allowed), len(x)) else "graph"}
         print("filter", share, out["filter"][share], flush=True)
 

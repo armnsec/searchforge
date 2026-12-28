@@ -92,16 +92,19 @@ class Log:
         self.path, self.lock = path, only_user(path.with_suffix(".lock"))
         try:
             self.records, valid = read(path)
+            self.file = open(path, "ab", buffering=0)
+            if self.file.tell() > valid:
+                self.file.truncate(valid)
+            sync_folder(path.parent)
         except BaseException:
             self.lock.close()
             raise
-        self.file = open(path, "ab", buffering=0)
-        if self.file.tell() > valid:
-            self.file.truncate(valid)
-        sync_folder(path.parent)
+
+    def size(self):
+        return self.file.seek(0, os.SEEK_END)
 
     def append(self, blob):
-        end = self.file.seek(0, os.SEEK_END)
+        end = self.size()
         try:
             if self.file.write(blob) != len(blob):
                 raise OSError("the disk is full, the record was not saved")

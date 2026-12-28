@@ -13,6 +13,8 @@ import random
 
 import numpy as np
 
+from .ranking import top_k
+
 
 class HNSW:
     def __init__(self, dim, m=16, ef_construction=100, seed=0):
@@ -118,11 +120,10 @@ class HNSW:
 
     def exact(self, q, k, slots):
         """Brute-force search over the given slots: the ground truth, and the better plan for tiny subsets."""
-        slots = np.asarray(sorted(slots), int)
+        slots = np.sort(np.fromiter(slots, int, len(slots)))
         self.comparisons += len(slots)
         sims = self.vectors[slots] @ q
-        order = np.lexsort((slots, -sims))[:k]
-        return [(float(sims[i]), int(slots[i])) for i in order]
+        return [(float(sims[i]), int(slots[i])) for i in top_k(sims, k)]
 
     def save(self, file, **extra):
         flat = [n for node in self.links for level in node for n in level]

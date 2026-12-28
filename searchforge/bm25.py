@@ -5,6 +5,8 @@ from collections import Counter
 
 import numpy as np
 
+from .ranking import top_k
+
 STOP = frozenset("a an and are as at be by for from has have in is it its of on or that the this to was were which with".split())
 
 
@@ -72,5 +74,5 @@ class BM25:
         hits = np.flatnonzero(scores)
         if allowed is not None:
             hits = np.array([h for h in hits.tolist() if h in allowed], int)
-        order = hits[np.lexsort((hits, -scores[hits]))[:k]]
+        order = hits[top_k(scores[hits], k)]
         return [(float(scores[s]), int(s)) for s in order]

@@ -1,4 +1,4 @@
-"""The two neural models in plain PyTorch, plus LoRA fine-tuning written from scratch."""
+"""The two neural models, plus LoRA fine-tuning written from scratch. Network code and tokenizers come from Hugging Face transformers."""
 import hashlib
 
 import numpy as np
@@ -42,19 +42,18 @@ def add_lora(model, rank=16, alpha=32):
     return [p for p in model.parameters() if p.requires_grad]
 
 
-def save_lora(model, path):
-    out = {}
+def save_lora(model, path, **out):
     for name, m in model.named_modules():
         if isinstance(m, LoRA):
-            out[f"{name}.a"] = m.a.detach().numpy().astype(np.float16)
-            out[f"{name}.b"] = (m.b.detach().numpy() * m.scale).astype(np.float16)
+            out[f"{name}.a"] = m.a.detach().cpu().numpy().astype(np.float16)
+            out[f"{name}.b"] = (m.b.detach().cpu().numpy() * m.scale).astype(np.float16)
     np.savez_compressed(path, **out)
 
 
 def merge_lora(model, path):
     """Add the trained change B A straight into W, so inference costs nothing extra."""
     with np.load(path) as data, torch.no_grad():
-        for name in {k[:-2] for k in data}:
+        for name in {k[:-2] for k in data if k.endswith(".a")}:
             a, b = (torch.from_numpy(data[f"{name}.{x}"].astype(np.float32)) for x in "ab")
             model.get_submodule(name).weight += b @ a
 
@@ -106,7 +105,7 @@ class Reranker:
         out = []
         for i in range(0, len(texts), batch_size):
             part = texts[i:i + batch_size]
-            batch = self.tok([query] * len(part), part, padding=True, truncation="only_second",
+            batch = self.tok([query] * len(part), part, padding=True, truncation="longest_first",
                              max_length=self.max_length, return_tensors="pt")
             out.append(self.model(**batch).logits[:, 0].numpy())
         return np.concatenate(out) if out else np.zeros(0)
